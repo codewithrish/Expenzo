@@ -99,10 +99,12 @@ class ExpenseListViewModel @Inject constructor(
 
                 expensesFlow.collect { expenses ->
                     val filteredExpenses = filterExpenses(expenses)
+                    val totalCount = filteredExpenses.size
                     val totalAmount = filteredExpenses.sumOf { it.amount }
 
                     _uiState.value = _uiState.value.copy(
                         expenses = filteredExpenses,
+                        totalCount = totalCount,
                         totalAmount = totalAmount,
                         isLoading = false,
                         error = null
@@ -139,6 +141,7 @@ class ExpenseListViewModel @Inject constructor(
 
 data class ExpenseListUiState(
     val expenses: List<Expense> = emptyList(),
+    val totalCount: Int = 0,
     val totalAmount: Double = 0.0,
     val isLoading: Boolean = false,
     val error: String? = null,

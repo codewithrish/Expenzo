@@ -3,6 +3,7 @@ package com.codewithrish.expenzo.ui.expenseentry
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codewithrish.expenzo.data.mock.MockExpenseData.sampleExpenses
 import com.codewithrish.expenzo.domain.model.Category
 import com.codewithrish.expenzo.domain.model.Expense
 import com.codewithrish.expenzo.domain.usecase.*
@@ -23,7 +24,25 @@ class ExpenseEntryViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ExpenseEntryUiState())
     val uiState: StateFlow<ExpenseEntryUiState> = _uiState.asStateFlow()
 
+    // Add a backing mutable state flow
+    private val _totalSpentToday = MutableStateFlow(0.0)
+    val totalSpentToday: StateFlow<Double> = _totalSpentToday.asStateFlow()
+
     private var existingExpenseId: String? = null
+
+    init {
+        calculateTotalSpentToday()
+    }
+
+    // Call this from load or init block
+    fun calculateTotalSpentToday() {
+        viewModelScope.launch {
+            getExpensesByDateUseCase.getTodayExpenses()
+                .collect { expenses ->
+                    _totalSpentToday.value = expenses.sumOf { it.amount }
+                }
+        }
+    }
 
     fun loadExpenseForEdit(expenseId: String) {
         existingExpenseId = expenseId
@@ -158,6 +177,31 @@ class ExpenseEntryViewModel @Inject constructor(
             }
         }
     }
+
+    fun onSeedSampleExpenses() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true)
+
+            try {
+                // Iterate and insert all sample expenses
+                sampleExpenses.forEach { expense ->
+                    addExpenseUseCase(expense)
+                }
+
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    isSaved = true
+                )
+
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.message ?: "Failed to seed expenses"
+                )
+            }
+        }
+    }
+
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)

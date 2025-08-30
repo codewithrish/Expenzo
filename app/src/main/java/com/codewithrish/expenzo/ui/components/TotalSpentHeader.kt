@@ -1,4 +1,3 @@
-// TotalSpentHeader.kt
 package com.codewithrish.expenzo.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState

@@ -184,7 +184,8 @@ private fun getCategoryColor(category: Category): Color {
 }
 
 private fun formatAmount(amount: Double): String {
-    val formatter = NumberFormat.getCurrencyInstance(Locale.US)
+    val indiaLocale = Locale("en", "IN")
+    val formatter = NumberFormat.getCurrencyInstance(indiaLocale)
     return formatter.format(amount)
 }
 

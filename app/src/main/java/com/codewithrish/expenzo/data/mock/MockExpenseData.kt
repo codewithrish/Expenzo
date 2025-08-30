@@ -70,6 +70,102 @@ object MockExpenseData {
             category = Category.STAFF,
             date = LocalDate.now().minusDays(7),
             description = "UI/UX designer payment"
+        ),
+        Expense(
+            id = "9",
+            title = "Office Stationery",
+            amount = 60.0,
+            category = Category.UTILITY,
+            date = LocalDate.now().minusDays(8),
+            description = "Pens, papers, and supplies"
+        ),
+        Expense(
+            id = "10",
+            title = "Client Dinner",
+            amount = 150.0,
+            category = Category.FOOD,
+            date = LocalDate.now().minusDays(9),
+            description = "Dinner with potential client"
+        ),
+        Expense(
+            id = "11",
+            title = "Taxi to Airport",
+            amount = 35.0,
+            category = Category.TRAVEL,
+            date = LocalDate.now().minusDays(10),
+            description = "Airport transfer"
+        ),
+        Expense(
+            id = "12",
+            title = "Graphic Designer Salary",
+            amount = 3000.0,
+            category = Category.STAFF,
+            date = LocalDate.now().minusDays(11),
+            description = "Monthly salary payment"
+        ),
+        Expense(
+            id = "13",
+            title = "Office Cleaning Service",
+            amount = 200.0,
+            category = Category.UTILITY,
+            date = LocalDate.now().minusDays(12),
+            description = "Monthly cleaning charges"
+        ),
+        Expense(
+            id = "14",
+            title = "Team Snacks",
+            amount = 75.0,
+            category = Category.FOOD,
+            date = LocalDate.now().minusDays(13),
+            description = "Weekly snacks for staff"
+        ),
+        Expense(
+            id = "15",
+            title = "Metro Card Recharge",
+            amount = 50.0,
+            category = Category.TRAVEL,
+            date = LocalDate.now().minusDays(14),
+            description = "Public transport expenses"
+        ),
+        Expense(
+            id = "16",
+            title = "Marketing Consultant Fee",
+            amount = 1200.0,
+            category = Category.STAFF,
+            date = LocalDate.now().minusDays(15),
+            description = "Monthly retainer fee"
+        ),
+        Expense(
+            id = "17",
+            title = "Printer Ink Purchase",
+            amount = 90.0,
+            category = Category.UTILITY,
+            date = LocalDate.now().minusDays(16),
+            description = "Printer cartridges and supplies"
+        ),
+        Expense(
+            id = "18",
+            title = "Team Breakfast",
+            amount = 55.0,
+            category = Category.FOOD,
+            date = LocalDate.now().minusDays(17),
+            description = "Morning meeting breakfast"
+        ),
+        Expense(
+            id = "19",
+            title = "Hotel Stay for Business Trip",
+            amount = 220.0,
+            category = Category.TRAVEL,
+            date = LocalDate.now().minusDays(18),
+            description = "2-night hotel stay during trip"
+        ),
+        Expense(
+            id = "20",
+            title = "Part-time Accountant Payment",
+            amount = 1500.0,
+            category = Category.STAFF,
+            date = LocalDate.now().minusDays(19),
+            description = "Monthly payment for accountant"
         )
     )
 

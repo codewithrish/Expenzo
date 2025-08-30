@@ -47,7 +47,7 @@ fun ExpenseNavGraph(
                     navController.popBackStack()
                 },
                 onExpenseSaved = {
-                    navController.popBackStack()
+                     navController.popBackStack()
                 }
             )
         }

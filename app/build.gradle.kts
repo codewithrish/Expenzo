@@ -72,8 +72,9 @@ dependencies {
     ksp(libs.hilt.compiler) // Use KSP for annotation processing
     implementation(libs.androidx.hilt.navigation.compose) // Uncomment if using Hilt Navigation Compose
 
-    // Room
+    // Room Database
     implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
 
     // Timber Logging
