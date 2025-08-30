@@ -1,0 +1,68 @@
+USING CHATGPT
+
+expensetracker/
+│
+├── data/                                // Handles persistence + API
+│   ├── local/
+│   │   ├── ExpenseDao.kt
+│   │   ├── ExpenseDatabase.kt
+│   │   └── ExpenseEntity.kt
+│   │
+│   ├── repository/
+│   │   └── ExpenseRepositoryImpl.kt     // Implements repository interface
+│   │
+│   ├── mapper/
+│   │   └── ExpenseMapper.kt             // Entity ↔ Domain mapping
+│   │
+│   └── mock/                            // For testing/demo data
+│       └── MockExpenseData.kt
+│
+├── domain/                              // Business logic + core models
+│   ├── model/
+│   │   ├── Expense.kt                   // Core domain model
+│   │   └── Category.kt                  // Enum: Staff, Travel, Food, Utility
+│   │
+│   ├── repository/
+│   │   └── ExpenseRepository.kt         // Interface (abstract data contract)
+│   │
+│   └── usecase/
+│       ├── AddExpenseUseCase.kt
+│       ├── GetExpensesByDateUseCase.kt
+│       ├── GetExpenseReportUseCase.kt
+│       └── ValidateExpenseUseCase.kt
+│
+├── ui/                                  // Presentation layer
+│   ├── navigation/
+│   │   └── ExpenseNavGraph.kt
+│   │
+│   ├── components/
+│   │   ├── ExpenseCard.kt
+│   │   ├── TotalSpentHeader.kt
+│   │   └── EmptyState.kt
+│   │
+│   ├── expenseentry/
+│   │   ├── ExpenseEntryScreen.kt
+│   │   └── ExpenseEntryViewModel.kt
+│   │
+│   ├── expenselist/
+│   │   ├── ExpenseListScreen.kt
+│   │   └── ExpenseListViewModel.kt
+│   │
+│   ├── expensereport/
+│   │   ├── ExpenseReportScreen.kt
+│   │   └── ExpenseReportViewModel.kt
+│   │
+│   └── theme/
+│       ├── Color.kt
+│       ├── Theme.kt
+│       └── Typography.kt
+│
+├── utils/
+│   ├── DateUtils.kt
+│   ├── ValidationUtils.kt
+│   └── ExportUtils.kt                   // For PDF/CSV simulation
+│
+├── di/
+│   └── AppModule.kt                     // Hilt/Dagger bindings
+│
+└── MainActivity.kt                      // Hosts NavGraph
